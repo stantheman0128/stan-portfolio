@@ -87,7 +87,7 @@ function aboutPage(c, zh) {
   <section aria-label="${zh ? "個人介紹" : "Introduction"}">${paragraphs(zh ? a.zhHant.paragraphs : a.paragraphs)}</section>
   <h2>${zh ? "姓名與公開身分" : "Names and public identity"}</h2>
   <dl class="identity">${identity.filter(x => x[1]).map(([label, value]) => `<dt>${esc(label)}</dt><dd>${esc(value)}</dd>`).join("")}</dl>
-  <p>${zh ? "這個網站介紹的是開發 Antnest Chatbot、ClaudePulse for Windows 與 Notify+ 的施博瀚。你可以從以下本人帳號與作品連結核對我的工作。" : "This profile belongs to the developer of Antnest Chatbot, ClaudePulse for Windows, and Notify+. The accounts and project links below connect these names to my software work."}</p>
+  <p>${zh ? '我以 Stan Shih（Po-Han Shih）發表軟體作品，在 GitHub 使用 stantheman0128，維護 <a href="/zh/work/claudepulse">ClaudePulse 的 Windows 版本</a>。若你在找 Illustrator 教學或字型設計，那是另一位同名設計師的領域，請見輔大的<a href="https://cdc.fju.edu.tw/design-thinkers-designer-detail/59D8B2CB4615">設計師施博瀚（Bohan Shih）介紹</a>。' : "This profile belongs to the developer of Antnest Chatbot, ClaudePulse for Windows, and Notify+. The accounts and project links below connect these names to my software work."}</p>
   <h2>${zh ? "AI 應用、Agent 工具與軟體作品" : "Projects and implementation"}</h2>${workList(c, zh)}
   <h2>${zh ? "本人公開帳號" : "Find my work elsewhere"}</h2>${sources([{ label: "GitHub · stantheman0128", href: p.githubUrl }, { label: "LinkedIn · Po-Han (Stan) Shih", href: p.linkedinUrl }])}
   <p>${zh ? "Notify+ 的 Google Play 商店頁也列出開發者 Stan Shih。" : "The Notify+ Google Play listing also identifies its developer as Stan Shih."}</p>${sources([{ label: "Notify+ · Google Play", href: "https://play.google.com/store/apps/details?id=com.stanslab.linenotify" }])}`;

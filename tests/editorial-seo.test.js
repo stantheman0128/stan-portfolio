@@ -87,7 +87,7 @@ describe("searchable identity and case-study pages", () => {
   });
 
   it("publishes reciprocal language variants with self canonicals and shared authorship", () => {
-    for (const slug of ['notify-plus', 'claudepulse', 'line-codex-stickers']) {
+    for (const slug of ['notify-plus', 'claudepulse', 'line-codex-stickers', 'antnest-chatbot']) {
       for (const prefix of ['', '/zh']) {
         const path = `${prefix}/work/${slug}`;
         const html = pages.find(p => p.path === path)?.html;

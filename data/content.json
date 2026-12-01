@@ -487,7 +487,7 @@
       "title": "Antnest Chatbot",
       "subtitle": "AI customer service connected to a dessert shop’s booking workflow",
       "summary": "A LINE and web chatbot with a shared support workflow, reservations, calendar export, and an admin dashboard.",
-      "modified": "2026-09-14",
+      "modified": "2026-11-30",
       "sections": [
         {
           "title": "The product",
@@ -509,6 +509,46 @@
           ]
         }
       ],
+      "zhHant": {
+        "title": "Antnest Chatbot：甜點店的 LINE AI 客服與取貨預約",
+        "subtitle": "施博瀚（Stan Shih／Po-Han Shih）的 AI 產品開發案例",
+        "summary": "客人在 LINE 詢問取貨時間，什麼時候該由 AI 回答，什麼時候該查預約資料？我為甜點店開發 Antnest Chatbot，把客服問答、取貨日期和店主的預約後台接在一起。",
+        "sections": [
+          {
+            "title": "流程示例：下週六可以取貨嗎？",
+            "paragraphs": [
+              "假設客人在 LINE 問：「我想下週六去拿甜點，有哪些時段？」遇到取貨日期的關鍵字，機器人會送出日期選單。客人可以從 LINE 內開啟預約頁，選擇日期與時段；用瀏覽器也能開啟預約頁。這是依公開程式整理的操作示例。"
+            ]
+          },
+          {
+            "title": "客服可以生成回答，預約要查名額",
+            "paragraphs": [
+              "我把回覆分成兩層：已有固定答案的問題使用關鍵字模板，其他需要生成文字的問題交給 Gemini。取貨日期、補貨公告這類有店家資料可查的內容，程式另外處理。",
+              "送出預約時，系統會檢查日期是否開放、是否還有名額。如果日期已滿，這筆請求會收到額滿回應。客人即使在聊天裡看到某個日期，也要以預約系統成功建立的紀錄為準。"
+            ]
+          },
+          {
+            "title": "店主在哪裡看到預約？",
+            "paragraphs": [
+              "店主從管理後台查看預約和顧客資料，並可透過 iCal 把行程帶進日曆。從客人詢問、選時段到店主安排取貨，客服與預約共用同一套工作流程。"
+            ]
+          }
+        ],
+        "sources": [
+          {
+            "label": "Antnest Chatbot｜施博瀚的公開專案與使用說明",
+            "href": "https://github.com/stantheman0128/antnest-chatbot"
+          },
+          {
+            "label": "LINE 訊息如何分流到取貨日期選單",
+            "href": "https://github.com/stantheman0128/antnest-chatbot/blob/e9e2ff964dab3fe5122255d19feee754a1a0abc2/app/api/line/webhook/handlers/text-message.ts"
+          },
+          {
+            "label": "預約端如何檢查日期與剩餘名額",
+            "href": "https://github.com/stantheman0128/antnest-chatbot/blob/e9e2ff964dab3fe5122255d19feee754a1a0abc2/app/api/booking/reserve/route.ts"
+          }
+        ]
+      },
       "sources": [
         {
           "label": "Antnest Chatbot — public source and documentation",
