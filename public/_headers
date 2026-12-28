@@ -51,3 +51,10 @@
 /assets/*
   Cache-Control: public, max-age=3600, stale-while-revalidate=86400, stale-if-error=604800
   Cloudflare-CDN-Cache-Control: public, max-age=604800, stale-while-revalidate=604800, stale-if-error=604800
+
+# Handwritten Chinese digit demo: self-contained page, posts only to /api/digits.
+/chinese-digits/*
+  Cache-Control: public, max-age=300
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  Content-Security-Policy: default-src 'none'; script-src 'self' 'unsafe-inline' https://static.cloudflareinsights.com; style-src 'unsafe-inline'; connect-src 'self' https://cloudflareinsights.com; font-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'; frame-ancestors 'self'

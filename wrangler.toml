@@ -26,6 +26,15 @@ binding = "AI"
 binding = "RATINGS"
 id = "6ac0b3e4dc6d4b89a010abb0b5dbfe65"
 
+# Handwriting samples from /chinese-digits (functions/api/digits.js).
+# Schema: tools/chinese-digits/schema.sql. Preview has no DIGITS
+# binding on purpose (account D1 quota is full), so saving fails there and test
+# strokes never reach the real data.
+[[d1_databases]]
+binding = "DIGITS"
+database_name = "chinese-digits"
+database_id = "3ff72ffd-75a4-4901-80a2-f20322f607d1"
+
 # RUM: front-door beacon (/api/rum) writes one data point per visit.
 [[analytics_engine_datasets]]
 binding = "RUM"
