@@ -19,7 +19,7 @@ button:disabled{opacity:.45;cursor:default}button:focus-visible,input:focus-visi
 .meter{flex:1}.meter p{font-size:14px;text-align:right;margin-top:4px}.bars{display:grid;gap:3px}.bars div{display:grid;grid-template-columns:1.5em minmax(0,1fr) 2.6em;gap:6px;align-items:center;font-size:16px;line-height:1.2}.bars i{display:block;height:11px;min-width:2px;background:#ffffff80;border-radius:0 4px 4px 0}.bars em{font-style:normal;text-align:right;font-variant-numeric:tabular-nums}.bars .on{font-weight:700}.bars .on i{background:#fff}
 .save{margin-top:10px}.save button{border:0;padding:6px 4px;min-height:44px;font-weight:700;text-decoration:underline;text-underline-offset:4px}a{color:inherit;text-underline-offset:3px}.count{margin:12px 0}.code{background:var(--tint);padding:18px 0}.code pre{padding:0;margin:0}pre em{font-style:normal;color:var(--red);font-weight:700}
 .ans{display:flex;align-items:center;gap:18px;margin:12px 0}.ans b{font-weight:800;font-size:112px;line-height:1.05;min-width:1em;text-align:center}
-.ask{font-weight:700;margin:0 0 8px}.digits{display:grid;grid-template-columns:repeat(5,minmax(0,64px));gap:8px;margin:8px 0 12px}.digits button{font-size:28px;padding:4px}
+.ask{font-weight:700;margin:0 0 8px}.digits{display:grid;grid-template-columns:repeat(5,minmax(0,64px));gap:8px;margin:8px 0 12px}.digits button{font-size:28px;padding:4px}.digits .guess{background:#fff;color:#96211b}.digits .guess:hover:enabled{background:#fdf1ef}
 #msg{min-height:1.7em;margin-top:12px}
 main .w{padding-top:30px;padding-bottom:50px;display:grid;gap:30px}h2{font-size:22px;line-height:1.3;margin:0 0 8px}
 ul{margin:0;padding-left:1.2em;max-width:40em}.soft{color:var(--soft);font-size:15px}
@@ -32,8 +32,7 @@ pre{margin:8px 0 18px;white-space:pre-wrap;overflow-wrap:anywhere;font:14px/1.65
   <div class="row tools"><button id="undo" class="icon" aria-label="上一步" title="上一步"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5L4 10l5 5M4 10h10a5.5 5.5 0 0 1 0 11h-3" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button id="clear">清空</button></div></div>
  <div><h1><span>137 bytes，</span><span>認出中文數字 0 到 9</span></h1>
   <div class="ans"><b id="ans" aria-live="polite">　</b><div class="meter"><div class="bars" id="bars"></div></div></div>
-  <div id="fb"><p class="ask" id="ask"></p><div class="row"><button class="go" id="right">認對了</button><button class="go" id="wrong" aria-expanded="false">認錯了</button></div></div>
-  <div id="fix" hidden><p class="ask">你寫的是哪個字？</p><div class="digits" id="digits"></div><button id="back">返回</button></div>
+  <div id="fb"><p class="ask" id="ask"></p><div class="digits" id="digits"></div></div>
   <p class="save"><span id="note"></span><button id="opt"></button></p>
   <p id="msg" role="status"></p></div>
 </div></header>
@@ -42,43 +41,41 @@ pre{margin:8px 0 18px;white-space:pre-wrap;overflow-wrap:anywhere;font:14px/1.65
  <section><h2>靈感來源</h2><p>Miles Cranmer 用 <a href="https://x.com/MilesCranmer/status/2137236204248764563">154 bytes 的 Python</a> 認出手寫的阿拉伯數字，我用同樣的方法做了中文版。紅色那 48 個字元就是它學到的全部東西。</p></section>
  <section><h2>做出更強的？</h2><p>如果你做出比我更短或更準的，歡迎<a href="https://www.threads.com/@stantheman_0128">私訊我的 Threads</a>，或<a href="mailto:stan@stan-shih.com">寫信給我</a>。</p></section>
  <section><details id="data"><summary>儲存了什麼，怎麼刪除</summary>
-  <ul><li>按「認對了」，或按「認錯了」並選完字，才會儲存。只寫字或按「清空」不會存。</li><li>會存：筆跡座標、正確的字、程式的答案和版本、日期、這段說明的版本、用滑鼠／觸控／筆，還有代表你和每個字的隨機編號。系統會隨機決定拿來練習，還是留著當考題。</li><li>不存：姓名、email、IP 位址。為了防止灌水，會把 IP 換成臨時代碼來數每小時的次數，不和你寫的字連在一起。請不要在格子裡寫個人資料。</li><li>資料放在 Cloudflare 的資料庫，用來改進和測試這支程式，滿兩年的字，會在網站下次收到資料時刪掉。</li><li>編號記在這個瀏覽器裡。清掉瀏覽器資料後，就沒辦法再從這裡刪除以前的字。</li><li>刪除後只留下作廢的隨機編號。Cloudflare 的備份最多再過 30 天才會清掉；已經匯出拿去練習的檔案不會跟著刪。</li></ul>
+  <ul><li>點選你寫的是哪個字，才會儲存；點錯可以馬上再選一次，會改成新的答案。只寫字或按「清空」不會存。</li><li>會存：筆跡座標、正確的字、程式的答案和版本、日期、這段說明的版本、用滑鼠／觸控／筆，還有代表你和每個字的隨機編號。系統會隨機決定拿來練習，還是留著當考題。</li><li>不存：姓名、email、IP 位址。為了防止灌水，會把 IP 換成臨時代碼來數每小時的次數，不和你寫的字連在一起。請不要在格子裡寫個人資料。</li><li>資料放在 Cloudflare 的資料庫，用來改進和測試這支程式，滿兩年的字，會在網站下次收到資料時刪掉。</li><li>編號記在這個瀏覽器裡。清掉瀏覽器資料後，就沒辦法再從這裡刪除以前的字。</li><li>刪除後只留下作廢的隨機編號。Cloudflare 的備份最多再過 30 天才會清掉；已經匯出拿去練習的檔案不會跟著刪。</li></ul>
   <p class="count" id="count"></p><button id="forget" hidden>刪除我存過的字</button><p id="fmsg" role="status"></p></details>
  <details><summary>準確率與資料來源</summary><p>在臺灣人寫的 235 張螢幕字答對 96.17%。選訓練資料時看過這批成績，所以可能略偏高。長度不含把筆跡縮放、置中的前處理。寫零到九以外的字，它也會硬選一個。</p><p class="count">百分比是十個字的分數各占多少，加起來是 100%，不是答對的機率。所以認得很準時，最高的通常也只有三成上下。</p><p class="count">訓練資料：<a href="https://doi.org/10.17634/137930-3">Handwritten Chinese Numbers</a>（K. Nazarpour、M. Chen，Newcastle University，CC BY 4.0）、<a href="https://huggingface.co/datasets/AlienKevin/STUSTEECS_Chinese_MNIST">南臺科技大學中文 MNIST</a>（李博明，CC BY-NC 4.0），以及程式生成的筆跡。圖片都經過縮放、置中與柔化。</p></details></section>
 </div></main>
 <script src="core.js"></script><script src="models.js"></script>
 <script>{
-const $=i=>document.getElementById(i),N='零一二三四五六七八九',CONSENT='2026-12-29-web1',A=MODELS.screen;A.w=weights(A.W);
+const $=i=>document.getElementById(i),N='零一二三四五六七八九',CONSENT='2026-12-29-web2',A=MODELS.screen;A.w=weights(A.W);
 const pad=$('pad'),g=pad.getContext('2d'),hex=()=>[...crypto.getRandomValues(new Uint8Array(16))].map(v=>v.toString(16).padStart(2,'0')).join('');
 const mem={get:k=>{try{return localStorage.getItem('digits-'+k)}catch{return null}},set:(k,v)=>{try{v===null?localStorage.removeItem('digits-'+k):localStorage.setItem('digits-'+k,v)}catch{}}};
-let S=[[[196,62],[214,82],[232,112]],[[70,190],[170,184],[270,178],[372,176]],[[186,234],[166,284],[134,330],[92,366]],[[262,236],[294,272],[326,316],[356,362]]],demo=true,done=true,cur=null,pid=null,res=null,on=false,kind='mouse',sid=hex(),busy=false,maybe=null,writer,saved;
+let S=[[[196,62],[214,82],[232,112]],[[70,190],[170,184],[270,178],[372,176]],[[186,234],[166,284],[134,330],[92,366]],[[262,236],[294,272],[326,316],[356,362]]],demo=true,done=true,picked=null,kept=false,cur=null,pid=null,res=null,on=false,kind='mouse',sid=hex(),busy=false,maybe=null,writer,saved;
 // 編號與同意都以 localStorage 為準，所有分頁共用；存字和刪除排同一條隊
 const canSave=(()=>{mem.set('t','1');const ok=mem.get('t')==='1'&&!!navigator.locks;mem.set('t',null);return ok})(),sync=()=>{writer=mem.get('writer');saved=+mem.get('saved')||0;on=canSave&&mem.get('no')!=='1'},queue=f=>navigator.locks.request('digits',f);
 const say=t=>$('msg').textContent=t;
-function ui(){const go=!!res&&!cur&&!busy&&!done;$('ask').textContent=demo?'換你寫一個，直接寫在格子裡。':done?'直接寫下一個字。':'它認對了嗎？';for(const i of['right','wrong'])$(i).disabled=!go;$('opt').hidden=!canSave;$('opt').disabled=busy;$('opt').textContent=on?'我不願意':'重新開啟';$('note').textContent=!canSave?'這個瀏覽器不能保存編號，所以不會儲存，但照樣能玩。':on?'按了就會儲存這個字和回饋，用來改進程式。':'已關閉儲存，照樣能玩。';$('undo').disabled=!S.length||busy||done;$('clear').disabled=!S.length||busy;document.querySelectorAll('#digits button,#back,#forget').forEach(b=>b.disabled=busy);
+function ui(){const go=!!res&&!cur&&!busy&&!demo,mark=picked??res?.a;$('ask').textContent=demo?'換你寫一個，直接寫在格子裡。':done?'點錯了可以再點一次，或直接寫下一個字。':res?'你寫的是哪個字？點一下。':'寫一個字，再點你寫的是哪個。';document.querySelectorAll('#digits button').forEach((b,i)=>{b.disabled=!go;b.className=!demo&&i===mark?'guess':'';b.setAttribute('aria-pressed',i===picked)});$('opt').hidden=!canSave;$('opt').disabled=busy;$('opt').textContent=on?'我不願意':'重新開啟';$('note').textContent=!canSave?'這個瀏覽器不能保存編號，所以不會儲存，但照樣能玩。':on?'點了就會儲存這個字和答案，用來改進程式。':'已關閉儲存，照樣能玩。';$('undo').disabled=!S.length||busy||done;$('clear').disabled=!S.length||busy;$('forget').disabled=busy;
   $('ans').textContent=res?N[res.a]:'　';document.querySelectorAll('#bars div').forEach((e,i)=>{const q=res?res.q[i]:0;e.className=res&&i===res.a?'on':'';e.children[1].style.width=res?100*q/Math.max(...res.q)+'%':0;e.children[2].textContent=res?q+'%':''});$('count').textContent=saved?`這台裝置存過 ${saved} 個字。`:'這台裝置還沒存過字。';$('forget').hidden=!writer}
-function fix(on){$('fix').hidden=!on;$('fb').hidden=on;$('wrong').setAttribute('aria-expanded',on);if(on)document.querySelectorAll('#digits button').forEach((b,i)=>b.hidden=i===res.a)}
 function draw(){g.clearRect(0,0,440,440);g.strokeStyle='#1b1716';g.lineWidth=15;g.lineCap=g.lineJoin='round';for(const s of S){g.beginPath();g.moveTo(...s[0]);if(s.length<2)g.lineTo(s[0][0]+.1,s[0][1]);else s.slice(1).forEach(p=>g.lineTo(...p));g.stroke()}}
 // 各字分數占總和的百分比，取整數後剛好加到 100
 function share(v){const t=v.reduce((a,b)=>a+b)||1,x=v.map(a=>100*a/t),o=x.map(Math.floor);let k=100-o.reduce((a,b)=>a+b);x.map((a,i)=>[a-o[i],i]).sort((a,b)=>b[0]-a[0]).forEach(([,i])=>{if(k-->0)o[i]++});return o}
-function judge(){const X=S.length?raster(S):null;if(X){const r=classify(X,A),hi=Math.max(...r.S);res={a:r.p,q:share(r.S.map(v=>hi-v))}}else res=null;fix(false);ui()}
+function judge(){const X=S.length?raster(S):null;if(X){const r=classify(X,A),hi=Math.max(...r.S);res={a:r.p,q:share(r.S.map(v=>hi-v))}}else res=null;ui()}
 function drop(){if(!maybe)return;const d=maybe;maybe=null;queue(()=>post({op:'discard',...d})).catch(()=>say('剛才那個字可能已經存進去，現在清不掉；可以打開下面的「儲存了什麼，怎麼刪除」全部刪除。'))}
-function reset(){drop();S=[];cur=null;demo=done=false;sid=hex();draw();judge()}
+function reset(){drop();S=[];cur=null;demo=done=kept=false;picked=null;sid=hex();draw();judge()}
 const r1=v=>Math.round(Math.min(490,Math.max(-50,v))*10)/10,at=e=>{const b=pad.getBoundingClientRect();return[r1((e.clientX-b.left)*440/b.width),r1((e.clientY-b.top)*440/b.height)]};
-pad.onpointerdown=e=>{if(cur||busy||e.button)return;if(done)reset();if(S.length>=40||S.reduce((a,s)=>a+s.length,0)>=4000)return say('筆畫太多了，請清空再寫。');e.preventDefault();try{pad.setPointerCapture(e.pointerId)}catch{}pid=e.pointerId;kind=['mouse','pen','touch'].includes(e.pointerType)?e.pointerType:'mouse';cur=[at(e)];S.push(cur);say('');fix(false);draw();ui()};
+pad.onpointerdown=e=>{if(cur||busy||e.button)return;if(done)reset();if(S.length>=40||S.reduce((a,s)=>a+s.length,0)>=4000)return say('筆畫太多了，請清空再寫。');e.preventDefault();try{pad.setPointerCapture(e.pointerId)}catch{}pid=e.pointerId;kind=['mouse','pen','touch'].includes(e.pointerType)?e.pointerType:'mouse';cur=[at(e)];S.push(cur);say('');draw();ui()};
 pad.onpointermove=e=>{if(cur&&e.pointerId===pid&&S.reduce((a,s)=>a+s.length,0)<4000){cur.push(at(e));draw()}};
 pad.onpointerup=pad.onpointercancel=pad.onlostpointercapture=e=>{if(cur&&e.pointerId===pid){cur=null;judge()}};
 $('undo').onclick=()=>{S.pop();if(!S.length)return reset();cur=null;draw();judge()};$('clear').onclick=()=>{say('');reset()};
 async function post(d){const r=await fetch('/api/digits',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(d),signal:AbortSignal.timeout(8000)}),j=await r.json();if(!r.ok)throw Object.assign(Error(j.error),{code:r.status});return j}
 async function finish(label){
-  if(!res||busy||done)return;const thanks=label===res.a?'它答對了。':`收到，你寫的是「${N[label]}」。`;let tail='這個字沒有儲存。';
+  if(!res||busy||demo||label===picked)return;const thanks=label===res.a?'它答對了。':`收到，你寫的是「${N[label]}」。`;let tail=kept?'儲存已經關閉，剛才存的答案沒有更改。':'這個字沒有儲存。';
   if(on){busy=true;ui();
-    try{await queue(async()=>{sync();if(!on){tail='儲存已經關閉，這個字沒有儲存。';return}if(!writer){writer=hex();mem.set('writer',writer)}maybe={id:sid,writer};const j=await post({op:'save',consent:CONSENT,id:sid,writer,label,answer:res.a,model:A.id,pointer:kind,strokes:S});saved=j.saved;mem.set('saved',saved);maybe=null;tail='已儲存。'})}
-    catch(e){busy=false;if(e.code!==429){ui();return say(e.code===400?'沒有存成功，請重新整理頁面再試。':'沒有存成功，字還在，請再按一次。')}tail='這個小時存太多字了，這個字沒有儲存。'}busy=false}
-  drop();done=true;fix(false);ui();say(thanks+tail)}
+    try{await queue(async()=>{sync();if(!on){if(!kept)tail='儲存已經關閉，這個字沒有儲存。';return}if(!writer){writer=hex();mem.set('writer',writer)}maybe={id:sid,writer};const j=await post({op:'save',consent:CONSENT,id:sid,writer,label,answer:res.a,model:A.id,pointer:kind,strokes:S});saved=j.saved;mem.set('saved',saved);maybe=null;tail=kept?'已更改。':'已儲存。';kept=true})}
+    catch(e){busy=false;if(e.code!==429){ui();return say(e.code===400?'沒有存成功，請重新整理頁面再試。':'沒有存成功，字還在，請再按一次。')}kept=false;tail='這個小時存太多字了，這個字沒有儲存。'}busy=false}
+  drop();done=true;picked=label;ui();say(thanks+tail)}
 $('digits').innerHTML=[...N].map((c,i)=>`<button data-i="${i}">${c}</button>`).join('');$('digits').onclick=e=>{const b=e.target.closest('button');if(b)finish(+b.dataset.i)};
-$('right').onclick=()=>finish(res.a);$('wrong').onclick=()=>{fix(true);document.querySelector('#digits button:not([hidden])').focus()};$('back').onclick=()=>{fix(false);$('wrong').focus()};
 $('bars').innerHTML=[...N].map(c=>`<div><span>${c}</span><i></i><em></em></div>`).join('');$('opt').onclick=()=>{mem.set('no',on?'1':null);sync();if(!on&&maybe){drop();sid=hex()}ui()};addEventListener('storage',()=>{sync();ui()});sync();
-$('forget').onclick=async()=>{if(!confirm('刪除這台裝置存過的所有字？刪掉就救不回來。'))return;busy=true;ui();try{const j=await queue(async()=>{sync();const j=writer?await post({op:'forget',writer}):{deleted:0};for(const k of['writer','saved'])mem.set(k,null);mem.set('no','1');sync();maybe=null;sid=hex();return j});$('fmsg').textContent=`已刪除 ${j.deleted} 個字，也關閉了儲存。`}catch{$('fmsg').textContent='沒有刪除成功，請再試一次。'}busy=false;ui()};
+$('forget').onclick=async()=>{if(!confirm('刪除這台裝置存過的所有字？刪掉就救不回來。'))return;busy=true;ui();try{const j=await queue(async()=>{sync();const j=writer?await post({op:'forget',writer}):{deleted:0};for(const k of['writer','saved'])mem.set(k,null);mem.set('no','1');sync();maybe=null;kept=false;sid=hex();return j});$('fmsg').textContent=`已刪除 ${j.deleted} 個字，也關閉了儲存。`}catch{$('fmsg').textContent='沒有刪除成功，請再試一次。'}busy=false;ui()};
 {const e=document.createElement('em'),k=A.prog.indexOf(A.W);e.textContent=A.W;$('p1').replaceChildren(A.prog.slice(0,k),e,A.prog.slice(k+48))}draw();judge();
 }</script></body></html>

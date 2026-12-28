@@ -3,7 +3,7 @@
 // No names or IPs are stored. There is no read endpoint: export with
 // `wrangler d1 execute chinese-digits --remote --json --command "SELECT ..."`.
 
-export const CONSENT = "2026-12-29-web1"; // bump together with the text in public/chinese-digits/index.html
+export const CONSENT = "2026-12-29-web2"; // bump together with the text in public/chinese-digits/index.html
 const MODELS = new Set(["scr137-8273e38f"]);
 const MAX_BYTES = 80_000, MAX_POINTS = 4000, KEEP_DAYS = 730;
 const SAVES_PER_HOUR = 200, CALLS_PER_HOUR = 400, ALL_PER_HOUR = 5000;
