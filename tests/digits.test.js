@@ -86,6 +86,27 @@ describe("/api/digits", () => {
     expect(await call({ op: "forget", writer: id(200) })).toEqual([200, { deleted: 0 }]);
     expect(rows()).toHaveLength(0);
   });
+  it("adds anonymous daily totals by Taipei day without using up the save limit", async () => {
+    vi.useFakeTimers({ toFake: ["Date"], now: new Date("2027-01-01T15:59:00Z") });
+    try {
+      for (const what of ["open", "write", "write"]) expect(await call({ op: "count", what, writer: id(100) })).toEqual([200, { counted: true }]);
+      vi.setSystemTime(new Date("2027-01-01T16:01:00Z"));
+      await call({ op: "count", what: "open" });
+      expect(rows("SELECT * FROM counts ORDER BY day,what").map((r) => Object.values(r))).toEqual([["2027-01-01", "open", 1], ["2027-01-01", "write", 2], ["2027-01-02", "open", 1]]);
+      for (const what of ["x", null, 1, ["open"]]) expect((await call({ op: "count", what }))[0]).toBe(400);
+      for (let i = 0; i < 999; i++) await call({ op: "count", what: "tap" });
+      expect((await call({ op: "count", what: "tap" }))[0]).toBe(429);
+      expect(rows("SELECT n FROM counts WHERE what='tap'")[0].n).toBe(999);
+      expect((await call(good))[0]).toBe(200);
+    } finally { vi.useRealTimers(); }
+  });
+  it("still accepts samples from pages opened before the counter notice", async () => {
+    expect((await call({ ...good, consent: "2026-12-29-web2" }))[0]).toBe(200);
+    expect(rows()[0].consent).toBe("2026-12-29-web2");
+  });
+  it.each(["constructor", "toString", ["save"], undefined])("refuses op %s", async (op) => {
+    expect((await call({ op, writer: id(1) }))[0]).toBe(400);
+  });
   it("counts one IPv6 /64 as one address", async () => {
     for (const ip of ["2001:db8:1:2::1", "2001:db8:1:2:ffff:1:2:3", "2001:db8:1:3::1"]) await call(good, {}, ip);
     expect(rows("SELECT n FROM hits WHERE k<>'all' ORDER BY n").map((r) => r.n)).toEqual([1, 2]);

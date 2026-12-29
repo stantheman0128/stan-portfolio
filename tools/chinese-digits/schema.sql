@@ -7,5 +7,7 @@ CREATE INDEX IF NOT EXISTS samples_writer ON samples(writer);
 CREATE INDEX IF NOT EXISTS samples_day ON samples(day);
 -- Random ids voided by a deletion, so a late save cannot bring the data back.
 CREATE TABLE IF NOT EXISTS gone(id TEXT PRIMARY KEY);
+-- Daily totals only (Taipei day; what = open, write or tap). No ids of any kind.
+CREATE TABLE IF NOT EXISTS counts(day TEXT NOT NULL, what TEXT NOT NULL, n INTEGER NOT NULL, PRIMARY KEY(day, what));
 -- Hourly counters. k is a salted hash of the IP; the salt is replaced every hour.
 CREATE TABLE IF NOT EXISTS hits(k TEXT PRIMARY KEY, hour TEXT NOT NULL, n INTEGER NOT NULL DEFAULT 0, salt TEXT);
