@@ -6,7 +6,7 @@
 
 export const CONSENT = "2026-12-29-web3"; // bump together with the text in public/chinese-digits/index.html
 const CONSENTS = new Set([CONSENT, "2026-12-29-web2"]); // web2 pages may still be open; the terms for samples are the same
-const MODELS = new Set(["scr137-8273e38f"]);
+const MODELS = new Set(["sq137-57d92b8f", "scr137-8273e38f"]); // the older one may still be open in a tab
 const MAX_BYTES = 80_000, MAX_POINTS = 4000, KEEP_DAYS = 730;
 const SAVES_PER_HOUR = 200, CALLS_PER_HOUR = 400, ALL_PER_HOUR = 5000, COUNTS_PER_HOUR = 1000;
 const UID = /^[0-9a-f]{32}$/;

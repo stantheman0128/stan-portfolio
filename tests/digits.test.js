@@ -16,7 +16,7 @@ function d1() {
   } };
 }
 const id = (n) => n.toString(16).padStart(32, "0");
-const good = { op: "save", consent: CONSENT, id: id(1), writer: id(100), label: 6, answer: 9, model: "scr137-8273e38f", pointer: "pen", strokes: [[[1.5, 2], [3, 4]]] };
+const good = { op: "save", consent: CONSENT, id: id(1), writer: id(100), label: 6, answer: 9, model: "sq137-57d92b8f", pointer: "pen", strokes: [[[1.5, 2], [3, 4]]] };
 let db;
 const call = async (body, headers = {}, ip = "192.0.2.1") => {
   const r = await onRequestPost({ env: { DIGITS: db }, request: new Request("https://example.test/api/digits", {
@@ -101,7 +101,7 @@ describe("/api/digits", () => {
     } finally { vi.useRealTimers(); }
   });
   it("still accepts samples from pages opened before the counter notice", async () => {
-    expect((await call({ ...good, consent: "2026-12-29-web2" }))[0]).toBe(200);
+    expect((await call({ ...good, consent: "2026-12-29-web2", model: "scr137-8273e38f" }))[0]).toBe(200);
     expect(rows()[0].consent).toBe("2026-12-29-web2");
   });
   it.each(["constructor", "toString", ["save"], undefined])("refuses op %s", async (op) => {

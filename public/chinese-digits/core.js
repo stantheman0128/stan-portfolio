@@ -44,6 +44,15 @@ function prep(src,w,h,thr=.25){
   for(const ver of[1,0]){const n=new Float64Array(784);for(let y=0;y<28;y++)for(let x=0;x<28;x++){let q=0;for(let i=-r;i<=r;i++)q+=g[i+r]*(ver?o[rf(y+i)*28+x]:o[y*28+rf(x+i)]);n[y*28+x]=q/gs}o=n}
   const m2=Math.max(...o);return Uint8Array.from(o,v=>R(v/m2*255));
 }
+// 字形整理（同 src/norm.py 的 norm(X,.8,0,1.5)）：太寬或太瘦的字，短邊最多放大 1.5 倍，再置中
+function square(X,p=.8,cap=1.5){
+  let x0=28,x1=-1,y0=28,y1=-1,t=0,cx=0,cy=0;for(let i=0;i<784;i++)if(X[i]>64){const x=i%28,y=Math.floor(i/28);x0=Math.min(x0,x);x1=Math.max(x1,x);y0=Math.min(y0,y);y1=Math.max(y1,y);t+=X[i];cx+=x*X[i];cy+=y*X[i]}
+  if(!t)return X;
+  const w=x1-x0+1,h=y1-y0+1,L=20/Math.max(w,h),q=Math.min(cap,(Math.max(w,h)/Math.min(w,h))**p),sx=w<h?L*q:L,sy=w<h?L:L*q,cl=(v,z)=>Math.min(z,Math.max(0,v)),ox=cl(13.5-(cx/t-x0+.5)*sx,28-w*sx),oy=cl(13.5-(cy/t-y0+.5)*sy,28-h*sy);
+  const g=(y,x)=>y<0||x<0||y>27||x>27?0:X[y*28+x],o=new Float64Array(784);
+  for(let i=0;i<784;i++){const a=(i%28+.5-ox)/sx+x0-.5,b=(Math.floor(i/28)+.5-oy)/sy+y0-.5,u=Math.floor(a),v=Math.floor(b),fx=a-u,fy=b-v;o[i]=(g(v,u)*(1-fx)+g(v,u+1)*fx)*(1-fy)+(g(v+1,u)*(1-fx)+g(v+1,u+1)*fx)*fy}
+  const m=Math.max(...o);return Uint8Array.from(o,v=>Math.floor(v/m*255+.5));
+}
 // 筆畫 → 220x220 灰階圖：字的長邊固定 158 px、筆寬固定，寫大寫小都一樣
 function raster(S,lw=9){
   const P=S.flat(),x0=Math.min(...P.map(p=>p[0])),y0=Math.min(...P.map(p=>p[1])),w=Math.max(...P.map(p=>p[0]))-x0,h=Math.max(...P.map(p=>p[1]))-y0,n=220,f=158/Math.max(w,h,1),ox=(n-w*f)/2,oy=(n-h*f)/2,A=new Float64Array(n*n),r=lw/2;
@@ -51,7 +60,7 @@ function raster(S,lw=9){
     const a=s[i],b=s[i+1]||a,ax=(a[0]-x0)*f+ox,ay=(a[1]-y0)*f+oy,dx=(b[0]-a[0])*f,dy=(b[1]-a[1])*f,L=dx*dx+dy*dy||1;
     for(let y=Math.max(0,Math.floor(Math.min(ay,ay+dy)-r-1));y<=Math.min(n-1,Math.max(ay,ay+dy)+r+1);y++)for(let x=Math.max(0,Math.floor(Math.min(ax,ax+dx)-r-1));x<=Math.min(n-1,Math.max(ax,ax+dx)+r+1);x++){
       const t=Math.min(1,Math.max(0,((x-ax)*dx+(y-ay)*dy)/L)),v=Math.min(1,Math.max(0,r+.5-Math.hypot(x-ax-t*dx,y-ay-t*dy)));if(v*255>A[y*n+x])A[y*n+x]=v*255}}
-  return prep(A,n,n);
+  return square(prep(A,n,n));
 }
 // 一整串 → 一個一個字：左右範圍重疊的筆畫算同一字；一撇一捺分開的「八」另外合併
 function segment(strokes){

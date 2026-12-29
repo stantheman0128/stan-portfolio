@@ -43,9 +43,9 @@ pre{margin:8px 0 18px;white-space:pre-wrap;overflow-wrap:anywhere;font:14px/1.65
  <section><details id="data"><summary>儲存了什麼，怎麼刪除</summary>
   <ul><li>點選你寫的是哪個字，才會儲存；點錯可以馬上再選一次，會改成新的答案。只寫字或按「清空」不會存。</li><li>會存：筆跡座標、正確的字、程式的答案和版本、日期、這段說明的版本、用滑鼠／觸控／筆，還有代表你和每個字的隨機編號。系統會隨機決定拿來練習，還是留著當考題。</li><li>另外只數每天的總次數：頁面開了幾次、寫了幾個字、點了幾次答案。這些數字不帶編號，看不出是誰；按了「我不願意」就不計。</li><li>不存：姓名、email、IP 位址。為了防止灌水，會把 IP 換成臨時代碼來數每小時的次數，不和你寫的字連在一起。請不要在格子裡寫個人資料。</li><li>資料放在 Cloudflare 的資料庫，用來改進和測試這支程式，滿兩年的字，會在網站下次收到資料時刪掉。</li><li>編號記在這個瀏覽器裡。清掉瀏覽器資料後，就沒辦法再從這裡刪除以前的字。</li><li>刪除後只留下作廢的隨機編號。Cloudflare 的備份最多再過 30 天才會清掉；已經匯出拿去練習的檔案不會跟著刪。</li></ul>
   <p class="count" id="count"></p><button id="forget" hidden>刪除我存過的字</button><p id="fmsg" role="status"></p></details>
- <details><summary>準確率與資料來源</summary><p>在臺灣人寫的 235 張螢幕字答對 96.17%。選訓練資料時看過這批成績，所以可能略偏高。長度不含把筆跡縮放、置中的前處理。寫零到九以外的字，它也會硬選一個。</p><p class="count">百分比是十個字的分數各占多少，加起來是 100%，不是答對的機率。所以認得很準時，最高的通常也只有三成上下。</p><p class="count">訓練資料：<a href="https://doi.org/10.17634/137930-3">Handwritten Chinese Numbers</a>（K. Nazarpour、M. Chen，Newcastle University，CC BY 4.0）、<a href="https://huggingface.co/datasets/AlienKevin/STUSTEECS_Chinese_MNIST">南臺科技大學中文 MNIST</a>（李博明，CC BY-NC 4.0），以及程式生成的筆跡。圖片都經過縮放、置中與柔化。</p></details></section>
+ <details><summary>準確率與資料來源</summary><p>在臺灣人寫的 235 張螢幕字答對 98.3%。挑選版本時看過這批成績，所以可能略偏高；字寫得斜，準確率會明顯下降。</p><p>137 bytes 只算辨識的程式。在那之前，網頁會先把筆跡縮放、置中，再把太寬或太瘦的字拉近正方形，這些都不算在內。寫零到九以外的字，它也會硬選一個。</p><p class="count">百分比是十個字的分數各占多少，加起來是 100%，不是答對的機率。所以認得很準時，最高的通常也只有兩三成。</p><p class="count">訓練資料：<a href="https://doi.org/10.17634/137930-3">Handwritten Chinese Numbers</a>（K. Nazarpour、M. Chen，Newcastle University，CC BY 4.0）、<a href="https://huggingface.co/datasets/AlienKevin/STUSTEECS_Chinese_MNIST">南臺科技大學中文 MNIST</a>（李博明，CC BY-NC 4.0），以及程式生成的筆跡。圖片都經過縮放、置中與柔化。</p></details></section>
 </div></main>
-<script src="core.js"></script><script src="models.js"></script>
+<script src="core.js?v=57d92b8f"></script><script src="models.js?v=57d92b8f"></script>
 <script>{
 const $=i=>document.getElementById(i),N='零一二三四五六七八九',CONSENT='2026-12-29-web3',A=MODELS.screen;A.w=weights(A.W);
 const pad=$('pad'),g=pad.getContext('2d'),hex=()=>[...crypto.getRandomValues(new Uint8Array(16))].map(v=>v.toString(16).padStart(2,'0')).join('');
