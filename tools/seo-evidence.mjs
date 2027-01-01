@@ -8,7 +8,7 @@ const paths = ['/', '/zh/about', '/work', '/work/antnest-chatbot',
   '/work/paper-stan', '/work/claudepulse', '/work/notify-plus', '/interactive',
   '/software', '/open-source', '/zh/open-source', '/notes/windows-open-source-fixes', '/research',
   '/zh/work/antnest-chatbot', '/zh/work/notify-plus', '/zh/work/claudepulse',
-  '/work/line-codex-stickers', '/zh/work/line-codex-stickers'];
+  '/work/line-codex-stickers', '/zh/work/line-codex-stickers', '/chinese-digits/'];
 const capturedAt = new Date().toISOString();
 
 function attributes(tag) {

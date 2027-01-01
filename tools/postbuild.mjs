@@ -65,7 +65,7 @@ writeFileSync(join(root, "functions", "_front-door.js"), frontDoorModuleSource(f
 writeFileSync(join(dist, "llms.txt"), markdown);
 
 // Only canonical pages; /fast/ is a homepage duplicate. Omit unreliable lastmod.
-const sitemap = sitemapXml(["/", "/interactive", ...pages.map(p => p.path)]);
+const sitemap = sitemapXml(["/", "/interactive", "/chinese-digits/", ...pages.map(p => p.path)]);
 writeFileSync(join(dist, "sitemap.xml"), sitemap);
 
 // Bundle the on-page editor to a stable, unhashed URL so the Edit button can inject
